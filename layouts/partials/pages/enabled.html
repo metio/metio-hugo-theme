@@ -1,0 +1,4 @@
+{{- /* Whether the site opted into the pages design with [params] design = "pages".
+       Every template that differs between the designs asks this partial, so the
+       switch has one definition. */ -}}
+{{- return eq site.Params.design "pages" -}}

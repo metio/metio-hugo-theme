@@ -1,6 +1,6 @@
 {{ define "title" }}
     {{ .Site.Title }} &ndash; {{ .Title }}
 {{ end }}
-{{ define "main" }}
+{{ define "main" }}{{ if partial "pages/enabled.html" . }}{{ partial "pages/home.html" . }}{{ else }}
     {{ .Content }}
-{{ end }}
+{{ end }}{{ end }}

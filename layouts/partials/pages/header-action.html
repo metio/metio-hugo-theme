@@ -1,0 +1,3 @@
+{{- /* One icon link of the site header. The label is the link's accessible name
+       and says where it goes. */ -}}
+<li><a href="{{ .url }}" title="{{ .label }}"{{ with .rel }} rel="{{ . }}"{{ end }}><img class="m-icon" src="{{ printf "/images/%s.svg" .icon | relURL }}" alt="{{ .label }}" width="20" height="20"></a></li>

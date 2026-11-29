@@ -1,0 +1,68 @@
+{{- /* Generated at build time from tokens.json by layouts/partials/pages/head/styles.html
+       through resources.ExecuteAsTemplate, so the tokens have one source and this
+       file cannot drift from it. A colour or shadow whose value is a map carries
+       a light and a dark value; `{name}` aliases another token and becomes
+       var(--name). The light values sit on :root, the dark ones apply when the
+       reader prefers a dark scheme and on an explicit data-theme="dark", and
+       data-theme="light" pins light against the preference. */ -}}
+{{- $t := . -}}
+{{- $themed := slice $t.color.tokens $t.shadow.tokens -}}
+{{- $plain := slice $t.spacing.tokens $t.radius.tokens $t.layout.tokens -}}
+{{- define "pages-token-value" -}}
+{{- replaceRE `\{([a-z0-9-]+)\}` "var(--$1)" . -}}
+{{- end -}}
+{{- range $t.type.fonts }}
+@font-face {
+  font-family: "{{ .family }}";
+  font-style: normal;
+  font-weight: {{ .weight }};
+  font-display: swap;
+  src: url("{{ (resources.Get (printf "pages/%s" .file) | fingerprint "sha512").RelPermalink }}") format("woff2");
+}
+{{- end }}
+
+:root {
+  color-scheme: light dark;
+{{- range $name, $family := $t.type.families }}
+  --font-{{ $name }}: {{ $family | safeCSS }};
+{{- end }}
+{{- range $plain }}
+{{- range . }}
+  --{{ .name }}: {{ template "pages-token-value" .value }};
+{{- end }}
+{{- end }}
+{{- range $themed }}
+{{- range . }}
+{{- if reflect.IsMap .value }}
+  --{{ .name }}: {{ template "pages-token-value" .value.light }};
+{{- else }}
+  --{{ .name }}: {{ template "pages-token-value" .value }};
+{{- end }}
+{{- end }}
+{{- end }}
+}
+
+{{- define "pages-dark-tokens" }}
+{{- range . }}
+{{- range . }}
+{{- if reflect.IsMap .value }}
+  --{{ .name }}: {{ template "pages-token-value" .value.dark }};
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+{{- template "pages-dark-tokens" $themed }}
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+{{- template "pages-dark-tokens" $themed }}
+  }
+}

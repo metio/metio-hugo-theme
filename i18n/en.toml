@@ -3,3 +3,66 @@ other = "Translations"
 
 [feed_title_on]
 other = "on"
+
+[pages_skip_to_content]
+other = "Skip to content"
+
+[pages_all_pages]
+other = "All pages"
+
+[pages_source_on_github]
+other = "Source on GitHub"
+
+[pages_mastodon]
+other = "Mastodon"
+
+[pages_matrix]
+other = "Chat on Matrix"
+
+[pages_email]
+other = "Send an email"
+
+[pages_release_calendar]
+other = "Release calendar"
+
+[pages_feed]
+other = "Atom feed"
+
+[pages_documentation]
+other = "Documentation"
+
+[pages_last_changed]
+other = "Last changed"
+
+[pages_edit_this_page]
+other = "Edit this page"
+
+[pages_history]
+other = "History"
+
+[pages_tags]
+other = "Tags"
+
+[pages_not_found]
+other = "Page not found"
+
+[pages_not_found_text]
+other = "The page you are looking for does not exist or has moved."
+
+[pages_start_page]
+other = "Start page"
+
+[pages_alert_note]
+other = "Note"
+
+[pages_alert_tip]
+other = "Tip"
+
+[pages_alert_important]
+other = "Important"
+
+[pages_alert_warning]
+other = "Warning"
+
+[pages_alert_caution]
+other = "Caution"

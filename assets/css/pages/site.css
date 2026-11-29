@@ -1,0 +1,338 @@
+/* The theme's rules on top of the component bundle: the page gutter, Markdown
+   output that carries no m- classes (Chroma code blocks, tables, quotes), the
+   skip link, and the narrow-screen and reduced-motion adjustments. Colours and
+   sizes come from tokens.css like everywhere else. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.m-site {
+  padding-inline: var(--space-6);
+}
+
+.m-skip {
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  color: var(--accent);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+}
+
+.m-skip:focus-visible {
+  transform: none;
+}
+
+.m-header {
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}
+
+.m-header__actions {
+  flex-wrap: wrap;
+}
+
+.m-page-header {
+  margin-bottom: var(--space-6);
+}
+
+/* A title that is one long identifier (CrossNamespaceRefRejected) breaks
+   rather than widening the page on a phone. */
+.m-page-header h1,
+.m-prose h1,
+.m-prose h2,
+.m-prose h3,
+.m-hero__title {
+  overflow-wrap: anywhere;
+}
+
+.m-prose {
+  overflow-wrap: break-word;
+}
+
+.m-prose h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+  margin: var(--space-10) 0 var(--space-3);
+}
+
+.m-prose h4,
+.m-prose h5,
+.m-prose h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--heading);
+  margin: var(--space-6) 0 var(--space-1);
+}
+
+.m-prose--landing > p:first-child {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.m-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.m-prose blockquote {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.m-prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: var(--space-8) 0;
+}
+
+.m-home {
+  margin-top: var(--space-10);
+}
+
+/* Markdown code blocks are Chroma's div.highlight; they take the CodeBlock look.
+   The bar with the block's title and the Copy button is added by copy.js; until
+   then, or without it, the title attribute shows as the bar. */
+.m-prose .highlight {
+  max-width: var(--measure-wide);
+  margin-bottom: var(--space-4);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.m-prose > * + .highlight {
+  margin-top: var(--space-4);
+}
+
+[data-theme="dark"] .m-prose .highlight {
+  box-shadow: inset 0 0 0 1px var(--code-line);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .m-prose .highlight {
+    box-shadow: inset 0 0 0 1px var(--code-line);
+  }
+}
+
+.m-prose .highlight[title]:not([data-copy-ready])::before {
+  content: attr(title);
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--syntax-comment);
+  border-bottom: 1px solid var(--code-line);
+}
+
+.m-prose .highlight pre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.65;
+  background: none;
+}
+
+.m-prose .highlight code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.m-code__bar > span:only-child {
+  margin-right: auto;
+}
+
+.m-code__bar:has(> .m-code__copy:only-child) {
+  justify-content: flex-end;
+}
+
+.m-hero .m-code code {
+  white-space: pre;
+}
+
+/* Chroma token classes the bundle leaves to the plain code colour. */
+.chroma .gp,
+.chroma .kt,
+.chroma .kp {
+  color: var(--syntax-keyword);
+}
+
+.chroma .gp {
+  user-select: none;
+}
+
+.chroma .sa,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .ss {
+  color: var(--syntax-string);
+}
+
+.chroma .mb,
+.chroma .mh,
+.chroma .mo,
+.chroma .il {
+  color: var(--syntax-number);
+}
+
+.chroma .nb,
+.chroma .nv,
+.chroma .no {
+  color: var(--syntax-name);
+}
+
+.chroma .ch,
+.chroma .cp,
+.chroma .cpf,
+.chroma .cs {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+/* Tables from Markdown or a shortcode carry no m- classes; they take the
+   DataTable look and scroll inside themselves on a narrow screen. */
+.m-prose table:not(.m-table) {
+  display: block;
+  width: fit-content;
+  max-width: min(100%, var(--measure-wide));
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.m-prose > * + table:not(.m-table) {
+  margin-top: var(--space-4);
+}
+
+.m-prose table:not(.m-table) th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--heading);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.m-prose table:not(.m-table) td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.m-prose table:not(.m-table) tr:first-child td {
+  border-top: 0;
+}
+
+.m-prose table:not(.m-table) td:first-child {
+  white-space: nowrap;
+}
+
+.m-prose .m-table-wrap {
+  max-width: var(--measure-wide);
+}
+
+.m-prose .m-callout {
+  margin-top: var(--space-4);
+}
+
+.m-footer p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .m-site {
+    padding-inline: var(--space-4);
+  }
+
+  .m-site > main {
+    padding-block: var(--space-6);
+  }
+
+  .m-site > .m-nav {
+    padding-block: var(--space-6);
+  }
+
+  .m-site > .m-footer {
+    margin-top: var(--space-8);
+  }
+}
+
+@media (max-width: 480px) {
+  .m-hero {
+    padding: var(--space-8) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .m-hero__title {
+    font-size: 34px;
+  }
+
+  .m-prose table:not(.m-table) td:first-child {
+    white-space: normal;
+  }
+}
+
+/* The design moves nothing: hover changes colour and shadow at once, and the
+   hero circuit is still. This rule keeps it so for a reader who asked for less
+   motion, whatever a site's own stylesheet adds. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a site's own transition must not override the reader's preference */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above, for animations */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above, for smooth scrolling */
+    scroll-behavior: auto !important;
+  }
+}
+
+/* project-accent: the one highlighted node of the hero circuit. A site picks one
+   of the four options with params.projectAccent; the default is peach. */
+:root[data-accent="mint"] {
+  --project-accent: var(--accent-mint);
+}
+
+:root[data-accent="gold"] {
+  --project-accent: var(--accent-gold);
+}
+
+:root[data-accent="lilac"] {
+  --project-accent: var(--accent-lilac);
+}
+
+:root[data-accent="sky"] {
+  --project-accent: var(--accent-sky);
+}

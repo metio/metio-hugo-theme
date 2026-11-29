@@ -1,7 +1,7 @@
 {{ if .IsTranslated }}
 <span id="languages">
     {{ range .Translations }}
-        <a href="{{ .Permalink }}">{{ index hugo.Data.i18n.Flags .Lang }}</a>
+        <a href="{{ .Permalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"><img src="{{ (resources.Get "images/language-icon.svg" | fingerprint "sha512").RelPermalink }}" alt="" width="20" height="14"> {{ .Language.LanguageName | default .Language.Lang }}</a>
     {{ end }}
 </span>
 {{ end }}

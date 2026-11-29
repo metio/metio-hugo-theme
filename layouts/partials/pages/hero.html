@@ -1,0 +1,26 @@
+{{- /* HomeHero: the mark, the project's name and description, two destinations
+       (the first is the primary) and one example, a command with the output it
+       really produces. The circuit is decorative and the only pattern on the
+       site. The output is highlighted inline with Chroma's classes, so the
+       stylesheet colours it like any other code block. */ -}}
+{{- $example := .example -}}
+{{- $lang := index $example "lang" | default "text" -}}
+{{- $output := transform.Highlight (index $example "output") $lang "hl_inline=true" -}}
+<section class="m-hero" aria-labelledby="m-hero-title">
+  <svg class="m-hero__circuit" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="ln" d="M560 0 L560 60 L620 60 L620 140"/><path class="ln" d="M760 0 L760 40 L700 40 L700 120"/><path class="ln" d="M960 90 L880 90 L880 190"/><path class="ln" d="M960 250 L900 250 L900 330 L840 330"/><path class="ln" d="M0 330 L80 330 L80 280 L150 280"/><path class="ln" d="M0 60 L40 60 L40 20 L120 20"/><path class="ln" d="M330 360 L330 320 L400 320"/><path class="ln" d="M620 360 L620 330 L700 330"/><circle class="nd" cx="620" cy="140" r="3"/><circle class="nd" cx="700" cy="120" r="3"/><circle class="hi" cx="880" cy="190" r="4"/><circle class="nd" cx="840" cy="330" r="3"/><circle class="nd" cx="150" cy="280" r="3"/><circle class="nd" cx="120" cy="20" r="3"/><circle class="nd" cx="400" cy="320" r="3"/><circle class="nd" cx="700" cy="330" r="3"/></svg>
+  <div class="m-hero__intro">
+    <img class="m-mark" src="{{ .logo | relURL }}" alt="" width="72" height="72">
+    <h1 class="m-hero__title" id="m-hero-title">{{ .title }}</h1>
+    <p class="m-hero__lead">{{ .description }}</p>
+    <div class="m-hero__actions">
+      {{- range $i, $action := .actions }}
+      <a class="m-button{{ if eq $i 0 }} m-button--primary{{ end }}" href="{{ index $action "url" | relLangURL }}">{{ index $action "name" }}</a>
+      {{- end }}
+    </div>
+  </div>
+  <div class="m-code" data-copy="{{ index $example "command" }}">
+    <div class="m-code__bar"><span>{{ index $example "title" | default "Example" }}</span></div>
+    <pre class="chroma" tabindex="0"><code><span class="m-prompt">$ </span>{{ index $example "command" }}
+{{ $output }}</code></pre>
+  </div>
+</section>

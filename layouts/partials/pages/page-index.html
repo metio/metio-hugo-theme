@@ -1,0 +1,14 @@
+{{- /* PageIndex: pages as cards, each with its description when it has one. The
+       title's link covers the whole card, so every card is one link. */ -}}
+{{- with . }}
+<ul class="m-index">
+  {{- range . }}
+  <li class="m-index__item">
+    <a class="m-index__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{- with .Description }}
+    <p class="m-index__desc">{{ . }}</p>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,30 @@
+{{- /* Footer: the licence statement, the machine-readable outputs the site
+       publishes, and the language switch. The switch names each language in its
+       own words beside the Language Icon and renders only on translated pages. */ -}}
+<footer class="m-footer">
+  <p xmlns:dct="http://purl.org/dc/terms/">
+    {{- with site.Params.author }}<span property="dct:publisher">{{ . }}</span> has waived{{ else }}The authors have waived{{ end }} all copyright and related or neighboring rights to
+    {{ with site.Params.work }}<span property="dct:title">{{ . }}</span>{{ else }}this site{{ end }} under
+    <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0-1.0</a>.
+  </p>
+  <ul class="m-footer__links">
+    {{- with site.Home.OutputFormats.Get "LLMSINDEX" }}
+    <li><a href="{{ .RelPermalink }}">llms.txt</a></li>
+    {{- end }}
+    {{- with site.Home.OutputFormats.Get "LLMS" }}
+    <li><a href="{{ .RelPermalink }}">llms-full.txt</a></li>
+    {{- end }}
+    {{- with site.Home.OutputFormats.Get "Atom" }}
+    <li><a href="{{ .RelPermalink }}">Atom</a></li>
+    {{- end }}
+    {{- with site.Home.OutputFormats.Get "RSS" }}
+    <li><a href="{{ .RelPermalink }}">RSS</a></li>
+    {{- end }}
+    {{- if .IsTranslated }}
+    {{- $icon := resources.Get "images/language-icon.svg" | fingerprint "sha512" }}
+    {{- range .Translations }}
+    <li><a class="m-footer__lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"><img src="{{ $icon.RelPermalink }}" alt="" width="18" height="18">{{ .Language.LanguageName | default .Language.Lang }}</a></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</footer>

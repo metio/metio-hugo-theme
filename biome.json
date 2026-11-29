@@ -9,8 +9,23 @@
   "files": {
     "includes": [
       "assets/css/**/*.css",
+      "assets/js/**/*.js",
       "!assets/css/normalize.css",
       "!assets/css/syntax.css"
     ]
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "assets/css/pages/bundle.css"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,2 +1,65 @@
 [translations]
 other = "Traducciones"
+
+[pages_skip_to_content]
+other = "Saltar al contenido"
+
+[pages_all_pages]
+other = "Todas las páginas"
+
+[pages_source_on_github]
+other = "Código fuente en GitHub"
+
+[pages_mastodon]
+other = "Mastodon"
+
+[pages_matrix]
+other = "Chat en Matrix"
+
+[pages_email]
+other = "Enviar un correo"
+
+[pages_release_calendar]
+other = "Calendario de versiones"
+
+[pages_feed]
+other = "Feed Atom"
+
+[pages_documentation]
+other = "Documentación"
+
+[pages_last_changed]
+other = "Última modificación"
+
+[pages_edit_this_page]
+other = "Editar esta página"
+
+[pages_history]
+other = "Historial"
+
+[pages_tags]
+other = "Etiquetas"
+
+[pages_not_found]
+other = "Página no encontrada"
+
+[pages_not_found_text]
+other = "La página que busca no existe o se ha movido."
+
+[pages_start_page]
+other = "Página de inicio"
+
+[pages_alert_note]
+other = "Nota"
+
+[pages_alert_tip]
+other = "Consejo"
+
+[pages_alert_important]
+other = "Importante"
+
+[pages_alert_warning]
+other = "Advertencia"
+
+[pages_alert_caution]
+other = "Precaución"

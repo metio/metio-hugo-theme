@@ -1,0 +1,23 @@
+{{- /* The home page opens with HomeHero when every piece is there: the mark
+       (params.logo), a title and a description, two destinations and an example.
+       The pieces come from the home page's front matter `hero`, else from
+       [params.hero]; the title falls back to the site title and the description
+       to the page's or the site's description. Without all of them the home page
+       renders as a normal page. */ -}}
+{{- $hero := .Params.hero | default site.Params.hero | default dict -}}
+{{- $title := index $hero "title" | default site.Title -}}
+{{- $description := index $hero "description" | default .Description | default site.Params.description -}}
+{{- $actions := index $hero "actions" | default slice -}}
+{{- $example := index $hero "example" | default dict -}}
+{{- $complete := and site.Params.logo $title $description (ge (len $actions) 2) (index $example "command") (index $example "output") -}}
+{{- if $complete }}
+{{ partial "pages/hero.html" (dict "logo" site.Params.logo "title" $title "description" $description "actions" (first 2 $actions) "example" $example) }}
+<div class="m-prose m-prose--landing m-home">
+{{ .Content }}
+{{- if not .Content }}
+{{ partial "pages/page-index.html" .Sections }}
+{{- end }}
+</div>
+{{- else }}
+{{ partial "pages/list.html" . }}
+{{- end }}
