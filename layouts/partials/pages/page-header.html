@@ -1,0 +1,28 @@
+{{- /* PageHeader: the section, the title, when the page last changed and, when
+       params.github and params.editContentPath are set, where to edit it and
+       read its history on GitHub. The date comes from .Lastmod, which a site
+       fills from git with enableGitInfo. */ -}}
+<header class="m-page-header">
+  {{- with .Parent }}{{ if not .IsHome }}
+  <div class="m-page-header__section"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></div>
+  {{- end }}{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{- $date := "" }}{{ if not .Lastmod.IsZero }}{{ $date = .Lastmod.Format "2006-01-02" }}{{ end }}
+  {{- $edit := and .File site.Params.github site.Params.editContentPath }}
+  {{- if or $date $edit .Params.tags }}
+  <div class="m-page-header__meta">
+    {{- with $date }}
+    <span>{{ T "pages_last_changed" | default "Last changed" }} <time datetime="{{ . }}">{{ . }}</time></span>
+    {{- end }}
+    {{- if $edit }}
+    {{- $branch := site.Params.editBranch | default "main" }}
+    {{- $path := printf "%s/%s" site.Params.editContentPath .File.Path }}
+    <a href="https://github.com/{{ site.Params.github }}/edit/{{ $branch }}/{{ $path }}"><img class="m-icon" src="{{ "/images/pencil.svg" | relURL }}" alt="" width="14" height="14">{{ T "pages_edit_this_page" | default "Edit this page" }}</a>
+    <a href="https://github.com/{{ site.Params.github }}/commits/{{ $branch }}/{{ $path }}"><img class="m-icon" src="{{ "/images/history.svg" | relURL }}" alt="" width="14" height="14">{{ T "pages_history" | default "History" }}</a>
+    {{- end }}
+    {{- with .Params.tags }}
+    <span>{{ T "pages_tags" | default "Tags" }}: {{ range $i, $tag := sort . }}{{ if $i }}, {{ end }}<a href="{{ printf "/tags/%s/" ($tag | urlize) | relLangURL }}">{{ $tag }}</a>{{ end }}</span>
+    {{- end }}
+  </div>
+  {{- end }}
+</header>

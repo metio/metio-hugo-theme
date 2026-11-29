@@ -1,0 +1,21 @@
+{{- /* GitHub-style alerts (> [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]).
+       A plain blockquote has no hook of its own and stays a quote. Under the
+       pages design an alert is a Callout whose label word carries the kind; a
+       title after the marker (> [!NOTE] Heads up) replaces the word. */ -}}
+{{- $kinds := dict
+  "note" (dict "class" "note" "label" (T "pages_alert_note" | default "Note"))
+  "tip" (dict "class" "success" "label" (T "pages_alert_tip" | default "Tip"))
+  "important" (dict "class" "note" "label" (T "pages_alert_important" | default "Important"))
+  "warning" (dict "class" "warning" "label" (T "pages_alert_warning" | default "Warning"))
+  "caution" (dict "class" "danger" "label" (T "pages_alert_caution" | default "Caution"))
+-}}
+{{- $kind := index $kinds .AlertType | default (index $kinds "note") -}}
+{{- $label := .AlertTitle | default $kind.label -}}
+{{- if partial "pages/enabled.html" . }}
+<div class="m-callout m-callout--{{ $kind.class }}" role="note"><span class="m-callout__label">{{ $label }}</span>
+{{ .Text }}</div>
+{{- else }}
+<blockquote class="alert alert-{{ .AlertType }}">
+<p><strong>{{ $label }}</strong></p>
+{{ .Text }}</blockquote>
+{{- end }}

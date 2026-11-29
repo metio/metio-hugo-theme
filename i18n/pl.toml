@@ -3,3 +3,66 @@ other = "Translations"
 
 [feed_title_on]
 other = "na"
+
+[pages_skip_to_content]
+other = "Przejdź do treści"
+
+[pages_all_pages]
+other = "Wszystkie strony"
+
+[pages_source_on_github]
+other = "Kod źródłowy na GitHubie"
+
+[pages_mastodon]
+other = "Mastodon"
+
+[pages_matrix]
+other = "Czat na Matrixie"
+
+[pages_email]
+other = "Wyślij e-mail"
+
+[pages_release_calendar]
+other = "Kalendarz wydań"
+
+[pages_feed]
+other = "Kanał Atom"
+
+[pages_documentation]
+other = "Dokumentacja"
+
+[pages_last_changed]
+other = "Ostatnia zmiana"
+
+[pages_edit_this_page]
+other = "Edytuj tę stronę"
+
+[pages_history]
+other = "Historia"
+
+[pages_tags]
+other = "Tagi"
+
+[pages_not_found]
+other = "Nie znaleziono strony"
+
+[pages_not_found_text]
+other = "Szukana strona nie istnieje lub została przeniesiona."
+
+[pages_start_page]
+other = "Strona główna"
+
+[pages_alert_note]
+other = "Uwaga"
+
+[pages_alert_tip]
+other = "Wskazówka"
+
+[pages_alert_important]
+other = "Ważne"
+
+[pages_alert_warning]
+other = "Ostrzeżenie"
+
+[pages_alert_caution]
+other = "Przestroga"

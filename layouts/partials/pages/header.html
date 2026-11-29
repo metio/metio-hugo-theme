@@ -1,0 +1,20 @@
+{{- /* SiteHeader: the project's tile and wordmark as one lockup, then the links
+       the site opts into. The tile is decorative because the wordmark beside it
+       is the name. "All pages" links the site's /sitemap/ page when it has one.
+       params.tile names a 32px variant of the mark; without it the
+       header shows params.logo. */ -}}
+<header class="m-header">
+  <a class="m-wordmark" href="{{ "/" | relLangURL }}">
+    {{- with site.Params.tile | default site.Params.logo }}<img class="m-tile" src="{{ . | relURL }}" alt="" width="32" height="32">{{ end -}}
+    <span>{{ site.Params.shortName | default site.Title }}</span>
+  </a>
+  <ul class="m-header__actions">
+    {{- with site.GetPage "/sitemap" }}{{ partial "pages/header-action.html" (dict "url" .RelPermalink "icon" "sitemap" "label" (T "pages_all_pages" | default "All pages")) }}{{ end }}
+    {{- with site.Params.github }}{{ partial "pages/header-action.html" (dict "url" (printf "https://github.com/%s" .) "icon" "github" "label" (T "pages_source_on_github" | default "Source on GitHub")) }}{{ end }}
+    {{- with site.Params.mastodon }}{{ partial "pages/header-action.html" (dict "url" . "icon" "mastodon" "label" (T "pages_mastodon" | default "Mastodon") "rel" "me") }}{{ end }}
+    {{- with site.Params.matrix }}{{ partial "pages/header-action.html" (dict "url" (printf "https://matrix.to/#/%s" .) "icon" "matrix" "label" (T "pages_matrix" | default "Chat on Matrix")) }}{{ end }}
+    {{- with site.Params.email }}{{ partial "pages/header-action.html" (dict "url" (printf "mailto:%s" .) "icon" "email" "label" (T "pages_email" | default "Send an email")) }}{{ end }}
+    {{- with site.Params.calendar }}{{ partial "pages/header-action.html" (dict "url" . "icon" "calendar" "label" (T "pages_release_calendar" | default "Release calendar")) }}{{ end }}
+    {{- partial "pages/header-action.html" (dict "url" ("/atom.xml" | relURL) "icon" "rss" "label" (T "pages_feed" | default "Atom feed")) }}
+  </ul>
+</header>

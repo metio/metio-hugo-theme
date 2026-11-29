@@ -1,0 +1,5 @@
+{{ partial "pages/page-header.html" . }}
+<div class="m-prose m-prose--landing">
+{{ .Content }}
+{{ partial "pages/page-index.html" (sort site.RegularPages "Title") }}
+</div>

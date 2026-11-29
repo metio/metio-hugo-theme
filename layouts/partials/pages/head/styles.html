@@ -1,0 +1,11 @@
+{{- /* tokens.css is rendered from tokens.json, then the component bundle and the
+       theme's own rules follow it. The fonts are published by tokens.css on use,
+       so a site on the default design ships none of these files. */ -}}
+{{- $tokens := resources.Get "pages/tokens.json" | transform.Unmarshal -}}
+{{- $tokensCSS := resources.Get "pages/tokens.css" | resources.ExecuteAsTemplate "css/pages-tokens.css" $tokens -}}
+{{- $bundle := resources.Get "css/pages/bundle.css" -}}
+{{- $site := resources.Get "css/pages/site.css" -}}
+{{- $css := slice $tokensCSS $bundle $site | resources.Concat "css/pages.css" | minify | fingerprint "sha512" -}}
+<link href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" rel="stylesheet">
+{{- $js := resources.Get "js/pages/copy.js" | minify | fingerprint "sha512" }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

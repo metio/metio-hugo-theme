@@ -1,0 +1,7 @@
+<header class="m-page-header">
+  <h1>{{ T "pages_not_found" | default "Page not found" }}</h1>
+</header>
+<div class="m-prose m-prose--landing">
+  <p>{{ T "pages_not_found_text" | default "The page you are looking for does not exist or has moved." }}</p>
+  <p><a href="{{ "/" | relLangURL }}">{{ T "pages_start_page" | default "Start page" }}</a>{{ with site.GetPage "/sitemap" }} · <a href="{{ .RelPermalink }}">{{ T "pages_all_pages" | default "All pages" }}</a>{{ end }}</p>
+</div>

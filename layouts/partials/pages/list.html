@@ -1,0 +1,10 @@
+{{- /* A section landing page: its own text, then a PageIndex of its pages when
+       the text is empty. A hand-written _index with its own list keeps full
+       control of the page, so the list never renders twice. */ -}}
+{{ partial "pages/page-header.html" . }}
+<div class="m-prose m-prose--landing">
+{{ .Content }}
+{{- if not .Content }}
+{{ partial "pages/page-index.html" .Pages }}
+{{- end }}
+</div>

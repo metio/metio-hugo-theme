@@ -1,7 +1,7 @@
 {{ define "title" }}
     {{ .Site.Title }} &ndash; {{ .Title }}
 {{ end }}
-{{ define "main" }}
+{{ define "main" }}{{ if partial "pages/enabled.html" . }}{{ partial "pages/sitemap.html" . }}{{ else }}
     <h1 class="post-titel">
         <a href="{{ .Permalink }}">
             {{ .Title }}
@@ -16,4 +16,4 @@
             </a>
         </ul>
     {{ end }}
-{{ end }}
+{{ end }}{{ end }}

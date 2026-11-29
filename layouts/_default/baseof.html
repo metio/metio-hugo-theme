@@ -1,3 +1,27 @@
+{{- if partial "pages/enabled.html" . -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}"{{ with site.Params.colorScheme }}{{ if in (slice "light" "dark") . }} data-theme="{{ . }}"{{ end }}{{ end }}{{ with site.Params.projectAccent }}{{ if in (slice "mint" "gold" "lilac" "sky") . }} data-accent="{{ . }}"{{ end }}{{ end }}>
+<head>
+{{ partial "head/metadata.html" . }}
+{{ partial "head/social.html" . }}
+{{ partial "head/json-ld.html" . }}
+{{ partial "head/links.html" . }}
+{{ partial "pages/head/styles.html" . }}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+</head>
+<body>
+<a class="m-skip" href="#content">{{ T "pages_skip_to_content" | default "Skip to content" }}</a>
+<div class="m-site">
+{{ partial "pages/header.html" . }}
+{{ partial "pages/navigation.html" . }}
+<main id="content">
+{{ template "main" . }}
+</main>
+{{ partial "pages/footer.html" . }}
+</div>
+</body>
+</html>
+{{- else -}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,3 +47,4 @@
 {{ partial "body/site-footer.html" . }}
 </body>
 </html>
+{{ end -}}

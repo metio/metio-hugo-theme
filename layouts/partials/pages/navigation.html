@@ -1,0 +1,21 @@
+{{- /* Navigation: the main menu as groups, each group heading linking to its
+       section landing page. The entry whose URL is the current page's carries
+       aria-current="page", which is also what the stylesheet marks. Menus are
+       configured by URL, so the comparison is on URLs. */ -}}
+{{- $here := .RelPermalink -}}
+{{- with site.Menus.main }}
+<nav class="m-nav" aria-label="{{ T "pages_documentation" | default "Documentation" }}">
+  {{- range . }}
+  <div class="m-nav__group">
+    <a class="m-nav__title" href="{{ .URL | relLangURL }}"{{ if eq (.URL | relLangURL) $here }} aria-current="page"{{ end }}>{{ .Pre }}{{ .Name }}</a>
+    {{- if .HasChildren }}
+    <ul class="m-nav__list">
+      {{- range .Children }}
+      <li><a class="m-nav__link" href="{{ .URL | relLangURL }}"{{ if eq (.URL | relLangURL) $here }} aria-current="page"{{ end }}>{{ .Pre }}{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+  {{- end }}
+</nav>
+{{- end }}
