@@ -7,11 +7,9 @@ extend-ignore-re = []
 [default.extend-words]
 edn = "edn"
 titel = "titel"
-# The node class of the hero circuit in the design system's component CSS.
 nd = "nd"
 
 [default.extend-identifiers]
 
 [files]
-# Translations are not English, so the English dictionary only misreads them.
 extend-exclude = ["LICENSES/", "i18n/de.toml", "i18n/es.toml", "i18n/pl.toml"]

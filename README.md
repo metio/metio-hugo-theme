@@ -123,10 +123,6 @@ skips them. htmltest reports an empty `alt` as an error unless
 The language switch at the foot of a translated page names each language in its
 own words (`languageName`) beside the [Language Icon](https://languageicon.org/).
 
-## Mirrors
-
-* <https://github.com/metio/metio-hugo-theme>
-
 ## License
 
 [CC0-1.0](LICENSES/CC0-1.0.txt). The fonts under `assets/pages/fonts/` keep their
