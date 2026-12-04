@@ -270,6 +270,27 @@ body {
   margin: 0;
 }
 
+/* The navigation stays in view while the page scrolls. A sticky box is held
+   inside its containing block, and the grid that places the nav also holds the
+   footer, so a sticky nav taller than the viewport would slide over the footer
+   at the end of a page. The nav therefore stretches over its own row and its
+   groups stick inside it, so they stop where the content ends. */
+.m-site > .m-nav {
+  display: block;
+  position: static;
+  align-self: stretch;
+  padding-block: 0;
+}
+
+.m-nav__groups {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  padding-block: var(--space-10);
+}
+
 @media (max-width: 900px) {
   .m-site {
     padding-inline: var(--space-4);
@@ -279,7 +300,8 @@ body {
     padding-block: var(--space-6);
   }
 
-  .m-site > .m-nav {
+  .m-nav__groups {
+    position: static;
     padding-block: var(--space-6);
   }
 
