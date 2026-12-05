@@ -83,10 +83,11 @@ operator:
 ### Home hero
 
 The home page opens with a hero when it has every piece: the mark (`logo`), a
-title, a description, two destinations and an example. The pieces come from the
-home page's front matter `hero`, or else from `[params.hero]`. The title defaults
-to the site title, the description to the home page's or the site's
-`description`. Without all of them the home page renders as a normal page.
+title, a description, two destinations, and an example or, without one, an image
+or a list of links. The pieces come from the home page's front matter `hero`, or
+else from `[params.hero]`. The title defaults to the site title, the description
+to the home page's or the site's `description`. Without all of them the home page
+renders as a normal page.
 
 ```toml
 [params.hero]
@@ -103,6 +104,27 @@ to the site title, the description to the home page's or the site's
     command = "curl -s localhost:8080/…" # shown after a $ prompt; Copy copies it
     output = """{ "title": "…" }"""      # the output the command really prints
     lang = "json"                        # highlights the output; defaults to text
+```
+
+An example needs both `command` and `output`. Without an example, the hero shows
+an image, a list of links, or the image above the links in its place. When an
+example is set, the image and the links are not shown.
+
+```toml
+[params.hero]
+  # title, description and the two actions as above
+  [params.hero.image]
+    src = "/images/overview.svg" # relative to the site root
+    alt = "<WHAT IT SHOWS>"       # leave empty for a decorative image
+    width = 320                   # optional, reserves the space while it loads
+    height = 320                  # optional
+  [[params.hero.links]]
+    name = "Command line"
+    url = "/clients/cli/"
+    description = "Scripts and terminals" # optional
+  [[params.hero.links]]
+    name = "Android app"
+    url = "/clients/android/"
 ```
 
 ### What the design ships

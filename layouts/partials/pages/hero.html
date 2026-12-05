@@ -1,11 +1,16 @@
 {{- /* HomeHero: the mark, the project's name and description, two destinations
-       (the first is the primary) and one example, a command with the output it
-       really produces. The circuit is decorative and the only pattern on the
-       site. The output is highlighted inline with Chroma's classes, so the
-       stylesheet colours it like any other code block. */ -}}
-{{- $example := .example -}}
+       (the first is the primary) and, beside them, either one example, a
+       command with the output it really produces, or an aside of an image
+       and/or a short list of links. The circuit is decorative and the only
+       pattern on the site. The output is highlighted inline with Chroma's
+       classes, so the stylesheet colours it like any other code block. */ -}}
+{{- $example := .example | default dict -}}
+{{- $command := index $example "command" -}}
 {{- $lang := index $example "lang" | default "text" -}}
-{{- $output := transform.Highlight (index $example "output") $lang "hl_inline=true" -}}
+{{- $output := "" -}}
+{{- if $command }}{{ $output = transform.Highlight (index $example "output") $lang "hl_inline=true" }}{{ end -}}
+{{- $image := .image | default dict -}}
+{{- $links := .links | default slice -}}
 <section class="m-hero" aria-labelledby="m-hero-title">
   <svg class="m-hero__circuit" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="ln" d="M560 0 L560 60 L620 60 L620 140"/><path class="ln" d="M760 0 L760 40 L700 40 L700 120"/><path class="ln" d="M960 90 L880 90 L880 190"/><path class="ln" d="M960 250 L900 250 L900 330 L840 330"/><path class="ln" d="M0 330 L80 330 L80 280 L150 280"/><path class="ln" d="M0 60 L40 60 L40 20 L120 20"/><path class="ln" d="M330 360 L330 320 L400 320"/><path class="ln" d="M620 360 L620 330 L700 330"/><circle class="nd" cx="620" cy="140" r="3"/><circle class="nd" cx="700" cy="120" r="3"/><circle class="hi" cx="880" cy="190" r="4"/><circle class="nd" cx="840" cy="330" r="3"/><circle class="nd" cx="150" cy="280" r="3"/><circle class="nd" cx="120" cy="20" r="3"/><circle class="nd" cx="400" cy="320" r="3"/><circle class="nd" cx="700" cy="330" r="3"/></svg>
   <div class="m-hero__intro">
@@ -18,9 +23,24 @@
       {{- end }}
     </div>
   </div>
+  {{- if $command }}
   <div class="m-code" data-copy="{{ index $example "command" }}">
     <div class="m-code__bar"><span>{{ index $example "title" | default "Example" }}</span></div>
     <pre class="chroma" tabindex="0"><code><span class="m-prompt">$ </span>{{ index $example "command" }}
 {{ $output }}</code></pre>
   </div>
+  {{- else }}
+  <div class="m-hero__aside">
+    {{- with index $image "src" }}
+    <img class="m-hero__image" src="{{ . | relURL }}" alt="{{ index $image "alt" }}"{{ with index $image "width" }} width="{{ . }}"{{ end }}{{ with index $image "height" }} height="{{ . }}"{{ end }}>
+    {{- end }}
+    {{- with $links }}
+    <ul class="m-hero__links">
+      {{- range . }}
+      <li><a class="m-hero__link" href="{{ index . "url" | relLangURL }}"><span class="m-hero__link-name">{{ index . "name" }}</span>{{ with index . "description" }}<span class="m-hero__link-description">{{ . }}</span>{{ end }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+  {{- end }}
 </section>
