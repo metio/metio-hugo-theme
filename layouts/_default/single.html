@@ -6,12 +6,12 @@
         <a href="{{ .Permalink }}">
             {{ .Title }}
         </a>
-        {{ if and .File .Site.Params.github .Site.Params.editContentPath }}
+        {{ $path := partial "edit-path.html" . }}{{ if $path }}
             {{ $branch := .Site.Params.editBranch | default "main" }}
-            <a href="https://github.com/{{ .Site.Params.github }}/commits/{{ $branch }}/{{ .Site.Params.editContentPath }}/{{ .File.Path }}" title="see history">
+            <a href="https://github.com/{{ .Site.Params.github }}/commits/{{ $branch }}/{{ $path }}" title="see history">
                 <img src="{{ "/images/history.svg" | absURL }}" height="16" width="14" class="icon svgimg" alt="see history">
             </a>
-            <a href="https://github.com/{{ .Site.Params.github }}/edit/{{ $branch }}/{{ .Site.Params.editContentPath }}/{{ .File.Path }}" title="edit this page">
+            <a href="https://github.com/{{ .Site.Params.github }}/edit/{{ $branch }}/{{ $path }}" title="edit this page">
                 <img src="{{ "/images/pencil.svg" | absURL }}" height="16" width="14" class="icon svgimg" alt="edit this page">
             </a>
         {{ end }}

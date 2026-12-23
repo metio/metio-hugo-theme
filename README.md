@@ -22,9 +22,27 @@ SPDX-License-Identifier: CC0-1.0
   description = "<SITE_DESCRIPTION>"
 
   # Optional "edit this page" / "history" links in the header of single pages.
-  # Both render only when github and editContentPath are set.
+  # Both render only when github and editContentPath or editSitePath are set.
   editContentPath = "<PATH_TO_CONTENT_DIR>" # e.g. "docs/content"
+  editSitePath = "<PATH_TO_SITE_DIR>"       # optional, e.g. "docs"; "." when hugo.toml sits at the repository root
   editBranch = "<BRANCH>"                   # optional, defaults to "main"
+```
+
+`editContentPath` is joined with the page's path in the content tree, which is
+right for files under the content directory. A site that mounts content from
+elsewhere sets `editSitePath`, the path from the repository root to the
+directory Hugo builds the site in. Each link then names the file the page was
+built from, also for mounted files, `editContentPath` is not read, and a page
+whose file lies outside the repository, such as one of a module, shows no links.
+A page's `editPath`, in its front matter or from a `[[cascade]]` whose `target`
+names the page, is its path from the repository root and wins over both:
+
+```toml
+[[cascade]]
+  [cascade.params]
+    editPath = "docs/getting-started.md"
+  [cascade.target]
+    path = "/get-started/guide"
 ```
 
 Every social/header entry (`matrix`, `email`, `mastodon`, `github`, `calendar`)
@@ -56,9 +74,9 @@ The header shows the tile and wordmark, then the links of `github`, `mastodon`,
 `matrix`, `email` and `calendar` when they are set, the Atom feed, and "All pages"
 when the site has a `/sitemap/` page. The navigation is the `main` menu, one group
 per top-level entry. Single pages show their section, title, the date they last
-changed (`enableGitInfo = true`) and, with `github` and `editContentPath`, the
-"Edit this page" and "History" links. A section page with no text of its own lists
-its pages as cards, each with its `description`.
+changed (`enableGitInfo = true`) and, with `github` and `editContentPath` or
+`editSitePath`, the "Edit this page" and "History" links. A section page with no
+text of its own lists its pages as cards, each with its `description`.
 
 GitHub-style alerts render as callouts; a plain blockquote stays a quote:
 

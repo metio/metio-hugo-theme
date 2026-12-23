@@ -1,0 +1,37 @@
+{{- /* The path of the page's source file from the root of its repository, which
+       the "edit this page" and "history" links name on GitHub, or "" when the
+       site does not set params.github or the path is unknown. The page's own
+       editPath wins. With params.editSitePath, the path from the repository
+       root to the directory Hugo builds the site in ("." for the root), the
+       path is the page's file relative to that root, so a file a mount brings
+       in from outside the content directory names the place it lives in; a
+       file outside the root, such as one of a module, has none. Otherwise it is
+       params.editContentPath joined with the page's path in the content tree. */ -}}
+{{- $path := "" }}
+{{- if site.Params.github }}
+  {{- with .Params.editPath }}
+    {{- $path = strings.TrimPrefix "/" (path.Clean .) }}
+  {{- else }}
+    {{- with .File }}
+      {{- with site.Params.editSitePath }}
+        {{- $workingDir := path.Clean hugo.WorkingDir }}
+        {{- $siteDir := path.Clean . }}
+        {{- $root := "" }}
+        {{- if eq $siteDir "." }}
+          {{- $root = $workingDir }}
+        {{- else if strings.HasSuffix $workingDir (printf "/%s" $siteDir) }}
+          {{- $root = strings.TrimSuffix (printf "/%s" $siteDir) $workingDir }}
+        {{- end }}
+        {{- $file := path.Clean $.File.Filename }}
+        {{- if and $root (strings.HasPrefix $file (printf "%s/" $root)) }}
+          {{- $path = strings.TrimPrefix (printf "%s/" $root) $file }}
+        {{- end }}
+      {{- else }}
+        {{- with site.Params.editContentPath }}
+          {{- $path = printf "%s/%s" . $.File.Path }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return $path }}
