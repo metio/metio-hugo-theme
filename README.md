@@ -38,6 +38,12 @@ in `outputs.home`.
 Include the theme as a git submodule at `themes/metio` (or `docs/themes/metio`)
 and reference it with `theme = "metio"`.
 
+Markdown links to `.md` files resolve to the rendered page. A link whose
+destination starts with `javascript:`, `vbscript:`, `file:` or `data:` (other than
+a PNG, GIF, JPEG or WebP image) renders with an empty `href`, as Goldmark renders
+it. This also holds on sites that set `markup.goldmark.renderer.unsafe = true`,
+because the link render hook cannot read that setting.
+
 ## The pages design
 
 The theme carries a second design, the metio project pages design: a navy field
