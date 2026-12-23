@@ -21,7 +21,7 @@
     <a href="https://github.com/{{ site.Params.github }}/commits/{{ $branch }}/{{ $path }}"><img class="m-icon" src="{{ "/images/history.svg" | relURL }}" alt="" width="14" height="14">{{ T "pages_history" | default "History" }}</a>
     {{- end }}
     {{- with .Params.tags }}
-    <span>{{ T "pages_tags" | default "Tags" }}: {{ range $i, $tag := sort . }}{{ if $i }}, {{ end }}<a href="{{ printf "/tags/%s/" ($tag | urlize) | relLangURL }}">{{ $tag }}</a>{{ end }}</span>
+    <span>{{ T "pages_tags" | default "Tags" }}: {{ range $i, $tag := sort . }}{{ if $i }}, {{ end }}<a href="{{ partial "tag-url.html" $tag }}">{{ $tag }}</a>{{ end }}</span>
     {{- end }}
   </div>
   {{- end }}

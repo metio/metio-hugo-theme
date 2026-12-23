@@ -31,6 +31,10 @@ Every social/header entry (`matrix`, `email`, `mastodon`, `github`, `calendar`)
 renders only when its parameter is set, so each project opts in to exactly the
 links it wants.
 
+The feed links (the Atom, RSS, Humans and FOAF alternates in the head and the
+feed icon of the header and sidebar) render only for the formats the site lists
+in `outputs.home`.
+
 Include the theme as a git submodule at `themes/metio` (or `docs/themes/metio`)
 and reference it with `theme = "metio"`.
 

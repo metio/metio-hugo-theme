@@ -1,10 +1,10 @@
 <link href="{{ .Page.Permalink }}" rel="canonical">
-<link href="{{ "/atom.xml" | absURL }}" rel="alternate" title="{{ .Site.Title }} Atom" type="application/atom+xml">
-<link href="{{ "/index.xml" | absURL }}" rel="alternate" title="{{ .Site.Title }} RSS" type="application/rss+xml">
-<link href="{{ "/sitemap.xml" | absURL }}" rel="sitemap" title="{{ .Site.Title }} Sitemap" type="application/xml">
-<link rel="author" href="{{ "/humans.txt" | absURL }}" />
-<link rel="alternate" type="application/rdf+xml" title="FOAF" href="{{ "/foaf.rdf" | absURL }}">
-<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+{{ with site.Home.OutputFormats.Get "Atom" }}<link href="{{ .Permalink }}" rel="alternate" title="{{ site.Title }} Atom" type="application/atom+xml">
+{{ end }}{{ with site.Home.OutputFormats.Get "RSS" }}<link href="{{ .Permalink }}" rel="alternate" title="{{ site.Title }} RSS" type="application/rss+xml">
+{{ end }}<link href="{{ "sitemap.xml" | absURL }}" rel="sitemap" title="{{ .Site.Title }} Sitemap" type="application/xml">
+{{ with site.Home.OutputFormats.Get "Humans" }}<link rel="author" href="{{ .Permalink }}" />
+{{ end }}{{ with site.Home.OutputFormats.Get "FOAF" }}<link rel="alternate" type="application/rdf+xml" title="FOAF" href="{{ .Permalink }}">
+{{ end }}<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
 {{ if .Site.Params.favicons }}
 <link rel="icon" href="{{ "/favicon.svg" | absURL }}" type="image/svg+xml">
 <link rel="icon" href="{{ "/favicon.ico" | absURL }}" sizes="48x48 32x32 16x16">

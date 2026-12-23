@@ -15,6 +15,6 @@
     {{- with site.Params.matrix }}{{ partial "pages/header-action.html" (dict "url" (printf "https://matrix.to/#/%s" .) "icon" "matrix" "label" (T "pages_matrix" | default "Chat on Matrix")) }}{{ end }}
     {{- with site.Params.email }}{{ partial "pages/header-action.html" (dict "url" (printf "mailto:%s" .) "icon" "email" "label" (T "pages_email" | default "Send an email")) }}{{ end }}
     {{- with site.Params.calendar }}{{ partial "pages/header-action.html" (dict "url" . "icon" "calendar" "label" (T "pages_release_calendar" | default "Release calendar")) }}{{ end }}
-    {{- partial "pages/header-action.html" (dict "url" ("/atom.xml" | relURL) "icon" "rss" "label" (T "pages_feed" | default "Atom feed")) }}
+    {{- with site.Home.OutputFormats.Get "Atom" }}{{ partial "pages/header-action.html" (dict "url" .RelPermalink "icon" "rss" "label" (T "pages_feed" | default "Atom feed")) }}{{ end }}
   </ul>
 </header>
