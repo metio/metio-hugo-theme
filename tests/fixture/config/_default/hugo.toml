@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: The metio-hugo-theme Authors
+# SPDX-License-Identifier: CC0-1.0
+
+baseURL = "https://example.org/proj/"
+title = "Fixture"
+defaultContentLanguage = "en"
+
+[languages.en]
+  weight = 1
+  label = "English"
+[languages.de]
+  weight = 2
+  label = "Deutsch"
+
+[outputs]
+  home = ["HTML", "RSS", "ATOM", "HUMANS", "FOAF"]
+
+[params]
+  design = "default"
