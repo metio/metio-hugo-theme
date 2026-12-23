@@ -1,22 +1,37 @@
+{{- /*
+  Every node is named by a fragment of this document, so primaryTopic and
+  maker resolve to nodes it holds. A site title or contributor id is free text
+  that rdf:ID would have to accept as an XML name; the project takes the fixed
+  fragment #project, and each contributor the anchorized id, or the name of
+  its data file when it has none.
+*/ -}}
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:foaf="http://xmlns.com/foaf/0.1/">
   <foaf:PersonalProfileDocument rdf:about="">
-    <foaf:maker rdf:resource="#sebhoss" />
-    <foaf:primaryTopic rdf:resource="{{ .Site.Title }}" />
+    {{- range $key, $person := hugo.Data.contributors }}
+    <foaf:maker rdf:resource="#{{ or $person.id $key | anchorize }}" />
+    {{- end }}
+    <foaf:primaryTopic rdf:resource="#project" />
   </foaf:PersonalProfileDocument>
 
-  <foaf:Project rdf:ID="{{ .Site.Title }}">
-    <foaf:name>{{ .Site.Title }}</foaf:name>
-    <foaf:homepage rdf:resource="{{ .Site.BaseURL }}" />
+  <foaf:Project rdf:about="#project">
+    <foaf:name>{{ site.Title }}</foaf:name>
+    <foaf:homepage rdf:resource="{{ site.BaseURL }}" />
   </foaf:Project>
 
-  {{ range hugo.Data.contributors }}
-  <foaf:Person rdf:ID="{{ .id }}">
+  {{ range $key, $person := hugo.Data.contributors }}
+  <foaf:Person rdf:about="#{{ or .id $key | anchorize }}">
     <foaf:name>{{ .first_name }} {{ .last_name }}</foaf:name>
-    <foaf:title>{{ .title }}</foaf:title>
+    {{- with .title }}
+    <foaf:title>{{ . }}</foaf:title>
+    {{- end }}
     <foaf:givenname>{{ .first_name }}</foaf:givenname>
     <foaf:family_name>{{ .last_name }}</foaf:family_name>
-    <foaf:mbox rdf:resource="mailto:{{ .email }}" />
-    <foaf:homepage rdf:resource="{{ .website }}" />
+    {{- with .email }}
+    <foaf:mbox rdf:resource="mailto:{{ . }}" />
+    {{- end }}
+    {{- with .website }}
+    <foaf:homepage rdf:resource="{{ . }}" />
+    {{- end }}
   </foaf:Person>
   {{ end }}
 </rdf:RDF>

@@ -31,6 +31,13 @@ Every social/header entry (`matrix`, `email`, `mastodon`, `github`, `calendar`)
 renders only when its parameter is set, so each project opts in to exactly the
 links it wants.
 
+With `FOAF` in `outputs.home`, the theme writes `foaf.rdf`, a profile document
+whose primary topic is the project: the node `#project`, named by the site title,
+with `baseURL` as its homepage. Each file of `data/contributors` (`id`,
+`first_name`, `last_name`, `title`, `email`, `website`) becomes a person and a
+maker of the document, named `#` and the anchorized `id`, or the file name when
+there is no `id`. `title`, `email` and `website` render only when set.
+
 Include the theme as a git submodule at `themes/metio` (or `docs/themes/metio`)
 and reference it with `theme = "metio"`.
 
