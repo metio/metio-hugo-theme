@@ -1,0 +1,7 @@
+{{- /* The URL of a tag's term page, given the tag as written. The page is looked
+       up by the raw tag, since a urlized one misses a tag such as "Café". A site
+       without the term page gets the path the taxonomy would have, kept under
+       the base path of baseURL and the page language. */ -}}
+{{- $url := printf "tags/%s/" (. | urlize) | relLangURL -}}
+{{- with site.GetPage (printf "/tags/%s" .) }}{{ $url = .RelPermalink }}{{ end -}}
+{{- return $url -}}

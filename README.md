@@ -31,6 +31,10 @@ Every social/header entry (`matrix`, `email`, `mastodon`, `github`, `calendar`)
 renders only when its parameter is set, so each project opts in to exactly the
 links it wants.
 
+The feed links (the Atom, RSS, Humans and FOAF alternates in the head and the
+feed icon of the header and sidebar) render only for the formats the site lists
+in `outputs.home`.
+
 Include the theme as a git submodule at `themes/metio` (or `docs/themes/metio`)
 and reference it with `theme = "metio"`.
 
@@ -144,6 +148,13 @@ skips them. htmltest reports an empty `alt` as an error unless
 
 The language switch at the foot of a translated page names each language in its
 own words (`languageName`) beside the [Language Icon](https://languageicon.org/).
+
+## Testing
+
+`breto run test` builds the fixture site under `tests/fixture` with this checkout
+as its theme, in both designs, with and without feeds. It checks that the
+language and tag links follow the page language and the base path of `baseURL`,
+and that the feed links name only feeds the site builds.
 
 ## License
 

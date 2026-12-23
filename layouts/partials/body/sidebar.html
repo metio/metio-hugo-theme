@@ -9,8 +9,8 @@
     {{ with .Site.Params.mastodon }}<li class="mobileonly"><a href="{{ . }}" rel="me">Get in touch on Mastodon</a></li>{{ end }}
     {{ with .Site.Params.github }}<li class="mobileonly"><a href="https://github.com/{{ . }}">See some code at GitHub</a></li>{{ end }}
     {{ with .Site.Params.calendar }}<li class="mobileonly"><a href="{{ . }}">Check the release calendar</a></li>{{ end }}
-    <li class="mobileonly"><a href="{{ "/atom.xml" | absURL }}">Subscribe to the Atom feed</a></li>
-    <li class="mobileonly"><a href="{{ "/sitemap/" | absURL }}">See all pages at the sitemap</a></li>
+    {{ with site.Home.OutputFormats.Get "Atom" }}<li class="mobileonly"><a href="{{ .Permalink }}">Subscribe to the Atom feed</a></li>{{ end }}
+    <li class="mobileonly"><a href="{{ "sitemap/" | absLangURL }}">See all pages at the sitemap</a></li>
     <hr class="mobileonly menudivider" />
     <h3 class="mobile-and-tablet menutitle">Navigation</h3>
     {{ range .Site.Menus.main }}
