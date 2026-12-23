@@ -145,6 +145,12 @@ skips them. htmltest reports an empty `alt` as an error unless
 The language switch at the foot of a translated page names each language in its
 own words (`languageName`) beside the [Language Icon](https://languageicon.org/).
 
+## Testing
+
+`breto run test` builds the fixture site under `tests/fixture` with this
+checkout as its theme and checks the documents the theme writes. CI runs it in
+the `Fixtures` job.
+
 ## License
 
 [CC0-1.0](LICENSES/CC0-1.0.txt). The fonts under `assets/pages/fonts/` keep their

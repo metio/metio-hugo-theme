@@ -1,4 +1,6 @@
 ;; SPDX-FileCopyrightText: The metio-hugo-theme Authors
 ;; SPDX-License-Identifier: CC0-1.0
 
-{:packages ["@lint"]}
+{:packages ["@docs" "@lint" "xmloxide"]
+ :commands {"test" {:run ["bash" "-euo" "pipefail" "tests/run.sh"]
+                    :description "Build the fixture site and check the FOAF document the theme writes"}}}
