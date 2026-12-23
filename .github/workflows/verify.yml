@@ -12,9 +12,22 @@ jobs:
   lint:
     name: Lint
     uses: metio/ci/.github/workflows/lint.yml@481c52330329f9256f7f3d895da0ff54ede66603 # 2026.11.23065533
+  fixtures:
+    name: Fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: metio/ci/breto@a109621e5868da04d3c28903cd0bdf4e43aa6cf5 # 2026.12.21113050
+        with:
+          registries: github:metio/toolchains
+      - name: Build the fixture and check it
+        run: breto run test
   verify:
     name: Verify
-    needs: [lint]
+    needs: [lint, fixtures]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -150,3 +150,8 @@ own words (`languageName`) beside the [Language Icon](https://languageicon.org/)
 [CC0-1.0](LICENSES/CC0-1.0.txt). The fonts under `assets/pages/fonts/` keep their
 [OFL-1.1](LICENSES/OFL-1.1.txt), and the Language Icon its
 [CC-BY-4.0](LICENSES/CC-BY-4.0.txt); `REUSE.toml` names their authors.
+
+## Testing
+
+`breto run test` builds the fixture site under `tests/fixture` with this checkout
+as its theme, in both designs, and checks the pages it renders.

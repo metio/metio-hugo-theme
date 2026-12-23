@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: The metio-hugo-theme Authors
+# SPDX-License-Identifier: CC0-1.0
+
+# A site in tests/fixture of this repository that mounts files from outside
+# its content directory, the way metio/jaas mounts docs/runbooks and metio/tik
+# mounts ../kb and a single file under another name.
+[params]
+  github = "example/proj"
+  editContentPath = "tests/fixture/edit/content"
+
+[[module.mounts]]
+  source = "edit/content"
+  target = "content"
+
+[[module.mounts]]
+  source = "edit/runbooks"
+  target = "content/runbooks"
+
+[[module.mounts]]
+  source = "edit/getting-started.md"
+  target = "content/get-started/guide.md"
+
+[[module.mounts]]
+  source = "../edit-kb/concepts"
+  target = "content/concepts"
+
+[[cascade]]
+  [cascade.params]
+    editPath = "elsewhere/cascaded.md"
+  [cascade.target]
+    path = "/runbooks/cascaded"
