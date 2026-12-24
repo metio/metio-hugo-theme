@@ -35,6 +35,13 @@ The feed links (the Atom, RSS, Humans and FOAF alternates in the head and the
 feed icon of the header and sidebar) render only for the formats the site lists
 in `outputs.home`.
 
+The Atom feed takes a page's `author` and `params.author` as one name or a
+list, and gives `params.email` to the first site author. A translated site's
+feed names each language by its entry in `data/i18n` (`[languages]`,
+`<code> = "<name>"`), else by the language's `label`, else by its code. The
+entry of an undated page leaves out `published` and takes `updated` from
+`lastmod`, the date or the build time.
+
 Include the theme as a git submodule at `themes/metio` (or `docs/themes/metio`)
 and reference it with `theme = "metio"`.
 
