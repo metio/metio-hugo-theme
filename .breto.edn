@@ -3,4 +3,4 @@
 
 {:packages ["@docs" "@lint"]
  :commands {"test" {:run ["bash" "-euo" "pipefail" "tests/run.sh"]
-                    :description "Build the fixture site in both designs and check its language, tag and feed links"}}}
+                    :description "Build the fixture site in both designs and check its language, tag, feed and Markdown links"}}}

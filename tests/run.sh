@@ -4,7 +4,8 @@
 #
 # Builds tests/fixture with this checkout as its theme, in both designs, with
 # and without feeds, and checks the links that depend on the page language,
-# the base path of baseURL and the outputs the site builds.
+# the base path of baseURL and the outputs the site builds, and the links that
+# the link render hook writes, with and without raw HTML in Markdown.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -72,6 +73,38 @@ check_page() { # build design lang feeds
   fi
 }
 
+# The href of the one link of the page whose text is exactly the second
+# argument, or nothing when the page holds no such link.
+href_of() { # page text
+  grep -oE "<a href=\"[^\"]*\"[^>]*>$2</a>" "$1" | sed -E 's/^<a href="([^"]*)".*/\1/' || true
+}
+
+expect_href() { # build page text expected-href
+  local got n
+  got="$(href_of "$2" "$3")"
+  n="$(grep -cE "<a href=\"[^\"]*\"[^>]*>$3</a>" "$2" || true)"
+  if [[ $n != 1 ]]; then fail "$1: link \"$3\" appears $n times, expected once"; return; fi
+  [[ $got == "$4" ]] || fail "$1: link \"$3\" has href \"$got\", expected \"$4\""
+}
+
+# The hrefs that the link render hook writes: script destinations render
+# empty, as Goldmark renders them, and every other destination passes through.
+check_links() { # build
+  local page="$work/$1/docs/links/index.html" text
+  for text in lower upper vbscript vbscript-upper file data-html data-svg titled reference 'javascript:alert\(1\)'; do
+    expect_href "$1" "$page" "$text" ""
+  done
+  expect_href "$1" "$page" png "data:image/png;base64,iVBORw0KGgo="
+  expect_href "$1" "$page" tel "tel:&#43;491234"
+  expect_href "$1" "$page" ftp "ftp://example.org/x"
+  expect_href "$1" "$page" mail "mailto:a@example.org"
+  expect_href "$1" "$page" query "https://example.org/a?b=1&amp;c=2#f"
+  expect_href "$1" "$page" relative "../target/"
+  expect_href "$1" "$page" fragment "#top"
+  expect_href "$1" "$page" sibling "/proj/docs/target/"
+  expect_href "$1" "$page" sibling-fragment "/proj/docs/target/#top"
+}
+
 feed_files='atom\.xml|index\.xml|humans\.txt|foaf\.rdf'
 for design in default pages; do
   for env in production nofeeds; do
@@ -85,8 +118,12 @@ for design in default pages; do
       fi
     fi
     for lang in en de; do check_page "$b" "$design" "$lang" "$feeds"; done
+    check_links "$b"
   done
 done
+
+build default-unsafe default unsafe
+check_links default-unsafe
 
 if ((failures)); then printf '%d checks failed\n' "$failures" >&2; exit 1; fi
 echo "every check passed"
