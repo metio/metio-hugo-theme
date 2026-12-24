@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: The metio-hugo-theme Authors
+# SPDX-License-Identifier: CC0-1.0
+
+title = "Fixture"
+[params]
+feedSections = ["news"]
+[outputs]
+home = ["HTML", "Atom"]
+section = ["HTML", "Atom"]
+[languages.en]
+weight = 1
+[languages.de]
+weight = 2
+label = "Deutsch"
+[languages.eo]
+weight = 3
+[markup.goldmark.renderer]
+unsafe = true
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "feeds/content"
+target = "content"
+[[module.mounts]]
+source = "feeds/i18n"
+target = "data"

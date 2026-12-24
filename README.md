@@ -160,7 +160,9 @@ own words (`languageName`) beside the [Language Icon](https://languageicon.org/)
 `breto run test` builds the fixture site under `tests/fixture` with this checkout
 as its theme, in both designs, with and without feeds. It checks that the
 language and tag links follow the page language and the base path of `baseURL`,
-and that the feed links name only feeds the site builds.
+and that the feed links name only feeds the site builds. It also checks that the
+Atom feeds are well-formed XML and that their authors, language names, dates, and
+titles read back as the fixture sets them.
 
 ## License
 

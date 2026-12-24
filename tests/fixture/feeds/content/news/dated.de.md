@@ -1,0 +1,6 @@
+---
+title: Datiert
+date: 2025-01-02T03:04:05Z
+---
+
+Eine Seite.
