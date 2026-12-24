@@ -3,13 +3,28 @@
        authored with GitHub-relative `.md` links (e.g. the mounted runbooks,
        which cross-reference each other as siblings) also resolve on the built
        site. A link whose target resolves to no page, an external link (one with
-       a host), and any non-`.md` link all pass through unchanged. */ -}}
+       a host), and any non-`.md` link all pass through unchanged.
+
+       A render hook replaces Goldmark's link renderer, so it carries Goldmark's
+       guard against script destinations: a destination starting with
+       `javascript:`, `vbscript:`, `file:` or `data:` (except `data:image/png;`,
+       `gif;`, `jpeg;` and `webp;`), compared without regard to case, renders as
+       an empty href, as Goldmark renders it. The guard also holds on sites with
+       `markup.goldmark.renderer.unsafe = true`, because a hook cannot read that
+       setting. It runs on the raw destination before anything parses it.
+       `lower` stands in for Goldmark's byte-wise case folding; the `(?i)` flag
+       would also fold `ſ` to `s`. */ -}}
 {{- $dest := .Destination -}}
-{{- $u := urls.Parse $dest -}}
-{{- if and (not $u.Host) (strings.HasSuffix $u.Path ".md") -}}
-  {{- with .Page.GetPage (strings.TrimSuffix ".md" $u.Path) -}}
-    {{- $dest = .RelPermalink -}}
-    {{- with $u.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+{{- $scheme := lower $dest -}}
+{{- if and (findRE `^(javascript|vbscript|file|data):` $scheme 1) (not (findRE `^data:image/(png|gif|jpeg|webp);` $scheme 1)) -}}
+  {{- $dest = "" -}}
+{{- else -}}
+  {{- $u := urls.Parse $dest -}}
+  {{- if and (not $u.Host) (strings.HasSuffix $u.Path ".md") -}}
+    {{- with .Page.GetPage (strings.TrimSuffix ".md" $u.Path) -}}
+      {{- $dest = .RelPermalink -}}
+      {{- with $u.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . | safeHTML }}"{{ end }}>{{ .Text | safeHTML }}</a>
