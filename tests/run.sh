@@ -5,7 +5,11 @@
 # Builds tests/fixture with this checkout as its theme, in both designs, with
 # and without feeds, and checks the links that depend on the page language,
 # the base path of baseURL and the outputs the site builds, and the links that
-# the link render hook writes, with and without raw HTML in Markdown.
+# the link render hook writes, with and without raw HTML in Markdown. It then
+# builds the feed environments and checks the Atom feeds: every feed parses as
+# XML, a scalar author is one author, language names come from data/i18n, the
+# language label or the language code, undated pages carry no year-1 timestamps,
+# and ]]> survives the CDATA sections.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -105,6 +109,82 @@ check_links() { # build
   expect_href "$1" "$page" sibling-fragment "/proj/docs/target/#top"
 }
 
+# The string value of an XPath expression over a feed, or nothing when the
+# feed does not parse. Atom elements sit in a namespace, so the expressions
+# name them through local-name().
+xpath() { # file expression
+  xmllint --xpath "string($2)" "$1" 2>/dev/null || true
+}
+
+el() { printf '*[local-name()="%s"]' "$1"; }
+
+expect_contains() { # build file what text
+  grep -qF -- "$4" "$work/$1/$2" || fail "$1: $2 $3: no $4"
+}
+
+expect_lacks() { # build file what text
+  if grep -qF -- "$4" "$work/$1/$2"; then fail "$1: $2 $3: holds $4"; fi
+}
+
+expect_xpath() { # build file what expression expected
+  local got
+  got="$(xpath "$work/$1/$2" "$4")"
+  [[ $got == "$5" ]] || fail "$1: $2 $3 reads \"$got\", expected \"$5\""
+}
+
+# Every atom.xml of a build parses as XML.
+check_wellformed() { # build
+  local file n=0
+  while IFS= read -r -d '' file; do
+    n=$((n + 1))
+    xmllint --noout "$file" >/dev/null 2>&1 || fail "$1: ${file#"$work/$1/"} is not well-formed XML"
+  done < <(find "$work/$1" -name atom.xml -print0)
+  ((n)) || fail "$1: the build holds no atom.xml"
+}
+
+entry() { printf '//%s[%s="%s"]' "$(el entry)" "$(el title)" "$1"; }
+
+check_feeds() { # build
+  local b="$1" news=news/atom.xml
+  check_wellformed "$b"
+  local file
+  for file in news/atom.xml de/news/atom.xml eo/news/atom.xml; do
+    expect_lacks "$b" "$file" "language names" '%!'
+  done
+  expect_contains "$b" "$news" "link to de" 'hreflang="de" title="[Deutsch] html"'
+  expect_contains "$b" "$news" "link to eo" 'hreflang="eo" title="[eo] html"'
+  expect_contains "$b" de/news/atom.xml "title" '(Deutsch)]]></title>'
+  expect_contains "$b" eo/news/atom.xml "title" '(eo)]]></title>'
+
+  expect_xpath "$b" "$news" "subtitle" "/$(el feed)/$(el subtitle)" 'Subtitle ]]> end'
+  expect_xpath "$b" "$news" "entry title" "$(entry 'Escaping ]]> in XML')/$(el title)" 'Escaping ]]> in XML'
+  expect_xpath "$b" "$news" "entry content" "$(entry 'Escaping ]]> in XML')/$(el content)" '<div class="raw">]]></div>'
+
+  expect_lacks "$b" "$news" "dates" '0001-01-01'
+  expect_xpath "$b" "$news" "undated published" "count($(entry Undated)/$(el published))" 0
+  expect_xpath "$b" "$news" "undated updated" "count($(entry Undated)/$(el updated))" 1
+  expect_xpath "$b" "$news" "dated published" "$(entry Dated)/$(el published)" '2025-01-02T03:04:05+00:00'
+  expect_xpath "$b" "$news" "dated updated" "$(entry Dated)/$(el updated)" '2025-02-03T04:05:06+00:00'
+  expect_xpath "$b" "$news" "dated authors" "count($(entry Dated)/$(el author))" 2
+}
+
+check_feed_authors() { # build
+  local b="$1" news=news/atom.xml
+  check_wellformed "$b"
+  expect_xpath "$b" "$news" "scalar author" "$(entry 'Scalar author')/$(el author)/$(el name)" Jane
+  expect_xpath "$b" "$news" "site authors" "count(/$(el feed)/$(el author))" 2
+  expect_xpath "$b" "$news" "second site author" "/$(el feed)/$(el author)[2]/$(el name)" Grace
+  expect_lacks "$b" "$news" "site authors" '[Ada Grace]'
+}
+
+check_feed_i18n() { # build
+  local b="$1"
+  check_wellformed "$b"
+  expect_contains "$b" news/atom.xml "link to eo" 'hreflang="eo" title="[eo] html"'
+  expect_contains "$b" news/atom.xml "link to de" 'hreflang="de" title="[German] html"'
+  expect_contains "$b" de/news/atom.xml "title" '(German)]]></title>'
+}
+
 feed_files='atom\.xml|index\.xml|humans\.txt|foaf\.rdf'
 for design in default pages; do
   for env in production nofeeds; do
@@ -124,6 +204,15 @@ done
 
 build default-unsafe default unsafe
 check_links default-unsafe
+
+for b in feeds:check_feeds feeds-author:check_feed_authors feeds-i18n:check_feed_i18n; do
+  env="${b%%:*}" check="${b#*:}"
+  if build "default-$env" default "$env"; then
+    "$check" "default-$env"
+  else
+    fail "default-$env: hugo could not build the fixture"
+  fi
+done
 
 if ((failures)); then printf '%d checks failed\n' "$failures" >&2; exit 1; fi
 echo "every check passed"

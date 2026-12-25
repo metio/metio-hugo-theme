@@ -7,12 +7,17 @@
             {{- $title = printf `%s %s %s` . (i18n "feed_title_on" | default "on") site.Title -}}
         {{- end -}}
     {{- end -}}
+    {{- /* A literal ]]> would end a CDATA section, so it is split across two.
+        A language is named by its entry in data/i18n, else by its label, else
+        by its code. author, of the site or of a page, is one name or a list.
+        A page without a date leaves out published, and its updated falls back
+        to the date and then to the build time. */ -}}
     {{- if .IsTranslated -}}
-        {{ $title = printf "%s (%s)" $title (index hugo.Data.i18n.languages .Lang) }}
+        {{ $title = printf "%s (%s)" $title (or (index hugo.Data.i18n.languages .Lang) .Language.Label .Lang) }}
     {{- end -}}
-    {{ printf `<title type="html"><![CDATA[%s]]></title>` $title | safeHTML }}
+    {{ printf `<title type="html"><![CDATA[%s]]></title>` (replace $title "]]>" "]]]]><![CDATA[>") | safeHTML }}
     {{ with (or (.Param "subtitle") (.Param "tagline")) }}
-        {{ printf `<subtitle type="html"><![CDATA[%s]]></subtitle>` . | safeHTML }}
+        {{ printf `<subtitle type="html"><![CDATA[%s]]></subtitle>` (replace . "]]>" "]]]]><![CDATA[>") | safeHTML }}
     {{ end }}
     {{ $output_formats := .OutputFormats }}
     {{ range $output_formats -}}
@@ -24,10 +29,10 @@
     {{- range .Translations }}
         {{ $output_formats := .OutputFormats }}
         {{- $lang := .Lang }}
-        {{- $langstr := index hugo.Data.i18n.languages .Lang }}
+        {{- $langstr := or (index hugo.Data.i18n.languages .Lang) .Language.Label .Lang }}
         {{ range $output_formats -}}
             {{ with $output_formats.Get .Name }}
-                {{ printf `<link href=%q rel="alternate" type=%q hreflang=%q title="[%s] %s" />` .Permalink .MediaType.Type $lang $langstr .Name | safeHTML }}
+                {{ printf `<link href=%q rel="alternate" type=%q hreflang=%q title="[%s] %s" />` .Permalink .MediaType.Type $lang ($langstr | htmlEscape) (.Name | htmlEscape) | safeHTML }}
             {{- end -}}
         {{- end }}
     {{- end }}
@@ -51,12 +56,14 @@
         {{- end }}
     {{ end }}
     {{ with site.Params.author -}}
+        {{- range $i, $name := cond (reflect.IsSlice .) . (slice .) -}}
         <author>
-            <name>{{ . }}</name>
-            {{ with site.Params.email }}
+            <name>{{ $name }}</name>
+            {{ if eq $i 0 }}{{ with site.Params.email }}
                 <email>{{ . }}</email>
-            {{ end -}}
+            {{ end }}{{ end -}}
         </author>
+        {{- end }}
     {{- end }}
     {{ with site.Params.id }}
         <id>{{ . | plainify }}</id>
@@ -75,7 +82,7 @@
     {{- range first $limit $pages }}
         {{ $page := . }}
         <entry>
-            {{ printf `<title type="html"><![CDATA[%s]]></title>` .Title | safeHTML }}
+            {{ printf `<title type="html"><![CDATA[%s]]></title>` (replace .Title "]]>" "]]]]><![CDATA[>") | safeHTML }}
             <link href="{{ .Permalink }}?utm_source=atom_feed" rel="alternate" type="text/html" />
             {{- range .Translations }}
                 {{- $link := printf "%s?utm_source=atom_feed" .Permalink | safeHTML }}
@@ -91,17 +98,19 @@
                 <id>{{ .Permalink }}</id>
             {{ end }}
             {{ with .Params.author -}}
-                {{- range . -}} <!-- Assuming the author front-matter to be a list -->
+                {{- range cond (reflect.IsSlice .) . (slice .) }}
                     <author>
                         <name>{{ . }}</name>
                     </author>
                 {{- end -}}
             {{- end }}
+            {{- if not .Date.IsZero }}
             <published>{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</published>
-            <updated>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</updated>
+            {{- end }}
+            <updated>{{ (cond (not .Lastmod.IsZero) .Lastmod (cond (not .Date.IsZero) .Date now)).Format "2006-01-02T15:04:05-07:00" | safeHTML }}</updated>
             {{ $description1 := .Description | default "" }}
             {{ $description := (cond (eq "" $description1) "" (printf "<blockquote>%s</blockquote>" ($description1 | markdownify))) }}
-            {{ printf `<content type="html"><![CDATA[%s%s]]></content>` $description .Content | safeHTML }}
+            {{ printf `<content type="html"><![CDATA[%s]]></content>` (replace (printf "%s%s" $description .Content) "]]>" "]]]]><![CDATA[>") | safeHTML }}
             {{ with site.Taxonomies }}
                 {{ range $taxo,$_ := . }} <!-- Defaults taxos: "tags", "categories" -->
                     {{ with $page.Param $taxo }}

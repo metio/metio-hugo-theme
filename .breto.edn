@@ -1,6 +1,6 @@
 ;; SPDX-FileCopyrightText: The metio-hugo-theme Authors
 ;; SPDX-License-Identifier: CC0-1.0
 
-{:packages ["@docs" "@lint"]
+{:packages ["@docs" "@lint" "xmloxide"]
  :commands {"test" {:run ["bash" "-euo" "pipefail" "tests/run.sh"]
-                    :description "Build the fixture site in both designs and check its language, tag, feed and Markdown links"}}}
+                    :description "Build the fixture site in both designs and check its language, tag, feed and Markdown links and its Atom feeds"}}}
