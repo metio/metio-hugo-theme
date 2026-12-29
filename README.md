@@ -151,8 +151,10 @@ type, spacing, radii, shadows and widths, so a change to a token is a change to
 that file. Light values apply by default, dark ones when the reader prefers a dark
 scheme or `colorScheme = "dark"` is set. The fonts are served from the site itself
 with `font-display: swap`; no request goes to a font host. One script,
-`assets/js/pages/copy.js`, adds the Copy buttons to code blocks; it makes no
-network request, and without it the page reads the same with no buttons.
+`assets/js/pages/copy.js`, adds the Copy buttons to code blocks; a button copies
+the code without its prompts and line numbers, whether Chroma puts the numbers in
+a table or inline. It makes no network request, and without it the page reads the
+same with no buttons.
 
 Decorative images (the header tile, the hero mark and the icons beside "Edit this
 page", "History" and the language name) carry an empty `alt`, so a screen reader
