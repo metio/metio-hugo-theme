@@ -5,7 +5,8 @@
 // created here rather than in the markup, so a reader without scripts never
 // meets a control that does nothing. It copies the block's data-copy attribute
 // when there is one (the home hero's command), otherwise the code without its
-// prompts, and says "Copied" for two seconds where the reader is looking.
+// prompts and line numbers, and says "Copied" for two seconds where the reader
+// is looking.
 (() => {
   const blocks = document.querySelectorAll(".m-code, .m-prose .highlight");
   if (!navigator.clipboard || blocks.length === 0) {
@@ -16,13 +17,22 @@
     if (block.dataset.copy) {
       return block.dataset.copy;
     }
-    const code = block.querySelector("pre code") || block.querySelector("pre");
+    // Chroma marks the code with data-lang. With line numbers in a table, the
+    // numbers sit in a pre code of their own before it; inline, they are .ln
+    // spans inside it, or spans styled user-select: none without classes.
+    const code =
+      block.querySelector("pre code[data-lang]") ||
+      block.querySelector("pre code") ||
+      block.querySelector("pre");
     if (!code) {
       return "";
     }
     const clone = code.cloneNode(true);
-    for (const prompt of clone.querySelectorAll(".m-prompt, .gp")) {
-      prompt.remove();
+    const skipped = clone.querySelectorAll(
+      '.m-prompt, .gp, .ln, .lnt, [style*="user-select:none"]',
+    );
+    for (const node of skipped) {
+      node.remove();
     }
     return clone.textContent.trimEnd();
   };

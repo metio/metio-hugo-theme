@@ -24,9 +24,23 @@ jobs:
         with:
           registries: github:metio/toolchains
       - run: breto run test
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Node and npm come from the @lint group of .breto.edn.
+      - uses: metio/ci/breto@44c34b51efcd321a029755a95a8ba82d4cbf0dba # 2026.12.28055307
+        with:
+          registries: github:metio/toolchains
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
   verify:
     name: Verify
-    needs: [lint, fixtures]
+    needs: [lint, fixtures, scripts]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
