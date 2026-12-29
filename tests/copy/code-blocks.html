@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: The metio-hugo-theme Authors
+SPDX-License-Identifier: CC0-1.0
+
+Code blocks as hugo v0.169.0 renders them with Chroma: line numbers in a table
+and inline, highlighted lines, a first line number of 9, line anchors, a block
+without line numbers, the same with markup.highlight.noClasses = true, and the
+home hero's example. Each sits in a section named after its case.
+-->
+<html lang="en"><head><meta charset="utf-8"><title>Code blocks</title></head>
+<body><main class="m-prose">
+<section id="hero"><div class="m-code" data-copy="proj run --name x">
+    <div class="m-code__bar"><span>Example</span></div>
+    <pre class="chroma" tabindex="0"><code><span class="m-prompt">$ </span>proj run --name x
+<code class="code-inline language-json"><span class="p">{</span> <span class="nt">"ok"</span><span class="p">:</span> <span class="kc">true</span> <span class="p">}</span></code></code></pre>
+  </div></section>
+<section id="table">
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tbody><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">echo</span> hi
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> there
+</span></span></code></pre></td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section id="inline">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">echo</span> hi
+</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="nb">echo</span> there
+</span></span></code></pre></div>
+</section>
+<section id="table-highlighted-from-9">
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tbody><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 9
+</span><span class="hl"><span class="lnt">10
+</span></span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">echo</span> hi
+</span></span><span class="line hl"><span class="cl"><span class="nb">echo</span> there
+</span></span></code></pre></td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section id="inline-anchored">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="ln" id="x-1"><a class="lnlinks" href="#x-1">1</a></span><span class="cl"><span class="nb">echo</span> hi
+</span></span><span class="line hl"><span class="ln" id="x-2"><a class="lnlinks" href="#x-2">2</a></span><span class="cl"><span class="nb">echo</span> there
+</span></span></code></pre></div>
+</section>
+<section id="plain">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">echo</span> hi
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> there
+</span></span></code></pre></div>
+</section>
+<section id="text-table">
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tbody><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">plain one
+</span></span><span class="line"><span class="cl">plain two
+</span></span></code></pre></td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section id="table-no-classes">
+<div class="highlight"><div style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tbody><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>echo hi
+</span></span><span style="display:flex;"><span>echo there
+</span></span></code></pre></td></tr></tbody></table>
+</div>
+</div>
+</section>
+<section id="inline-no-classes">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>echo hi
+</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>echo there
+</span></span></code></pre></div>
+</section>
+<table><tr><td><section id="table-in-a-table-cell">
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tbody><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nb">echo</span> hi
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> there
+</span></span></code></pre></td></tr></tbody></table>
+</div>
+</div>
+</section></td></tr></table>
+</main></body></html>

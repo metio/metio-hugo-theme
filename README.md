@@ -171,6 +171,11 @@ and that the feed links name only feeds the site builds. It also checks that the
 Atom feeds are well-formed XML and that their authors, language names, dates, and
 titles read back as the fixture sets them.
 
+The script of the Copy button is tested with Node's test runner against code
+blocks as hugo v0.169.0 renders them, in `tests/copy/code-blocks.html`. In a
+`breto env` of this repository, which brings Node and npm,
+`npm ci --ignore-scripts` installs jsdom and `npm test` runs `tests/*.test.js`.
+
 ## License
 
 [CC0-1.0](LICENSES/CC0-1.0.txt). The fonts under `assets/pages/fonts/` keep their

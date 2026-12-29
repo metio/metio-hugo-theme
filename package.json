@@ -1,0 +1,12 @@
+{
+  "name": "metio-hugo-theme",
+  "private": true,
+  "license": "CC0-1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}
