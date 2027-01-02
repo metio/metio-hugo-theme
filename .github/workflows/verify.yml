@@ -8,12 +8,16 @@ on:
     branches: [main]
 permissions:
   contents: read
+# The test jobs run once per change, in the merge group. On a pull request
+# they are skipped, which Verify counts as passed, because the full local gate
+# runs before a push.
 jobs:
   lint:
     name: Lint
     uses: metio/ci/.github/workflows/lint.yml@481c52330329f9256f7f3d895da0ff54ede66603 # 2026.11.23065533
   fixtures:
     name: Fixtures
+    if: github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,6 +30,7 @@ jobs:
       - run: breto run test
   scripts:
     name: Scripts
+    if: github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
